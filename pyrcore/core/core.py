@@ -36,7 +36,7 @@ class RObject(metaclass=ABCMeta):
     # __init_subclass__
     def __init_subclass__(cls):
         for attr in ("_data","_attributes","_type"):
-            access_manager=SubclassAttrAccessManager("RObject")
+            access_manager=SubclassAttrAccessManager(RObject)
             setattr(cls,attr,access_manager)
             access_manager.__set_name__(cls,attr)
     
