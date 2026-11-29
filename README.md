@@ -56,7 +56,7 @@ Pull requests from TestPyPI to PyPI will only be done by the owner when a new re
 ### Building
 To build the project you only have to fork this repository and clone your fork.
 
-Each code file starts with a comment legend. For this to be useful, you will need to install the <ins>[Colorful Comments Refreshed](https://marketplace.visualstudio.com/items?itemName=AllemandInstable.colorful-comments-refreshed)</ins> extension for **VSCode** and change the last tag from `todo` to `¡`.
+Each code file starts with a comment legend. For this to be useful, you will need to install the [Colorful Comments Refreshed](https://marketplace.visualstudio.com/items?itemName=AllemandInstable.colorful-comments-refreshed) extension for **VSCode** and change the last tag from `todo` to `¡`.
 <details>
 <summary>The final configuration of the extension (in user's <code>settings.json</code>) is the following:</summary>
 
