@@ -29,9 +29,11 @@ VT=TypeVar("VectorDataTypes",int,float,str,bool)
 class Vector(RObject,Generic[VT]):
     #~ Revise "attr()" and "structure()" methods and "attributes" property
     #& Code comments
+    #& Class documentation for methods
     """
     Replicates R atomic vectors.\n
-    This class can be imported for documentation purposes. For vector creation you'll want to use the combination function (`c()`).
+    This class can be imported for documentation purposes.
+    For vector creation you'll want to use the combination function (`c()`).
     
     Attributes
     ----------
@@ -45,9 +47,9 @@ class Vector(RObject,Generic[VT]):
     
     Methods
     -------
-    attr : `MethodType`
+    **attr**
         Gets or sets the value of an attribute.
-    structure : `MethodType`
+    **structure**
         Changes the dictionary of attributes and returns the object (`Vector`).
     
     Properties
@@ -80,9 +82,11 @@ class Vector(RObject,Generic[VT]):
         """
         Arguments
         ---------
-        data (`tuple`): Object containing the value/s for the vector.
+        data : `tuple`
+            Object containing the value/s for the vector.
             For vector creation, combination function (`c()`) is recommended.
-        attributes (`dict[str, Any]`, Optional): Stream of keyword arguments containing the attributes for the vector.
+        attributes : `dict[str, Any]`, Optional
+            Stream of keyword arguments containing the attributes for the vector.
             Atomic vectors only support attribute "names" and metadata introduced by the user.
         """
         Rtype=attributes.pop("Rtype",None)

@@ -993,8 +993,8 @@ class TimeSeries(RObject,Generic[TS]):
         Returns
         -------
         TimeSeries
-            A `TimeSeries` object with same dimensions and
-            R attributes as the original containing the stational indexes of each time unit for each data piece.
+            A `TimeSeries` object, with same dimensions and R attributes as the original,
+            containing the stational indexes of each time unit for each data piece.
         """
         return TimeSeries(c(tuple(date[1] for date in self._time)),**self.attributes)
     
@@ -1667,7 +1667,7 @@ class MultiVariateTimeSeries(RObject,Generic[MTS]):
         
         Arguments
         ---------
-        list : `bool`, Optional, default False
+        list : `bool`, Optional, default `False`
             Establishes that not a list of dictionaries, but a dictionary of lists, is returned.
         
         Returns
@@ -1683,7 +1683,7 @@ class MultiVariateTimeSeries(RObject,Generic[MTS]):
         
         Arguments
         ---------
-        list : `bool`, Optional, default False
+        list : `bool`, Optional, default `False`
             Establishes that not a dictionary of lists, but a list of dictionaries, is returned.
         
         Returns
@@ -1698,7 +1698,7 @@ class MultiVariateTimeSeries(RObject,Generic[MTS]):
         
         Arguments
         ---------
-        list : `bool`, Optional, default False
+        list : `bool`, Optional, default `False`
             Whether to return a list of dictionaries (`True`), containing one dictionary per row, or a dictionary of lists (`False`).
             Defaults to `False`.
         
@@ -1712,7 +1712,7 @@ class MultiVariateTimeSeries(RObject,Generic[MTS]):
     # Obtain variable names
     def keys(self)->Vector[str]:
         """
-        Returns an R-like vector of strings containing the names of the variables (or columns).
+        Returns an atomic vector of strings containing the names of the variables (or columns).
         
         Returns
         -------
