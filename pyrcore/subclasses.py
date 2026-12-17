@@ -39,19 +39,19 @@ MTS=TypeVar("MultiVariateTimeSeries") # For multivariate time-series
 
 #* CLASS "matrix"
 class matrix(RObject,Generic[MT]):
-    #~ Revise "attr()" and "structure()" methods and "attributes" property
+    #~ Revise `attr()` and `structure()` methods and `attributes` property
     #& Code comments
     #& Documentation
     """
     Replicates R matrixes and R `matrix()` function.\n
-    Unlike class `Vector`, this class properly creates the object so no auxiliar functions are needed.
+    Unlike class `Vector`, `matrix` class properly creates the object so no auxiliar functions are needed.
     
     Attributes
     ----------
     data : `numpy.array`, Hidden
         Hidden attribute containing the data of the matrix in the form of a `numpy` array.
     attributes : `dict[str, Any]`, Hidden
-        Hidden attribute containing the R like attributes of the matrix.
+        Hidden attribute containing the R attributes of the `matrix` object.
     
     Methods
     -------
@@ -64,7 +64,7 @@ class matrix(RObject,Generic[MT]):
     **ncol**
         Gets the number of columns
     **dim**
-        Gets the dimensions of the matrix
+        Gets the matrix's dimensions
     **dimnames**
         Gets the names of rows and columns
     **rownames**
@@ -72,7 +72,7 @@ class matrix(RObject,Generic[MT]):
     **colnames**
         Gets/sets the names of the columns
     **attributes**
-        Gets/sets the R like attributes of the matrix
+        Gets/sets the R attributes of the `matrix` object
     **type**
         Gets/sets the type of the data
     """
