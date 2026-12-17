@@ -164,3 +164,13 @@ Include the following error message in your report:
     def __deepcopy__(self,memo:dict[int,]):
         #¡ from copy import deepcopy
         ...
+    
+    #* DESTROY
+    # Delete object
+    def __del__(self):
+        # Loop for the attributes and methods of the class
+        for name in dir(self.__class__):
+            # If the attribute of method has a `__delete__` method (only the descriptor does)
+            if hasattr(getattr(self.__class__,name,None),"__delete__"):
+                # Delete said attribute from the instance
+                delattr(self,name)

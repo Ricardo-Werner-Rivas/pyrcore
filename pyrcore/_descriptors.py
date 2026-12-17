@@ -117,7 +117,11 @@ class SubclassAttrAccessManager:
             If the attribute for which the descriptor was instanced is called outside the given base class's ecosystem.
         """
         # If the object calling the descriptor is an instance of a subclass of the base class's ecosystem
-        if instance is not None and issubclass(currentframe().f_back.f_locals.get("self",None).__class__,self.base):
+        if issubclass(currentframe().f_back.f_locals.get("self",None).__class__,self.base):
+            # If the descriptor is called from the class
+            if instance is None:
+                # Return the descriptor
+                return self
             # Return the stored value
             return self.value[id(instance)]
         # Else
