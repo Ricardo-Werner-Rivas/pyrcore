@@ -29,10 +29,10 @@ from ._descriptors import SubclassAttrAccessManager
 from ._aux_classes import _LocIndexer,_IlocIndexer
 
 #* TYPING
-# Import pandas.Series only for annotations
+# Import `pandas.Series` only for annotations
 if TYPE_CHECKING:
     from pandas import Series,DataFrame
-# Define new variable types with TypeVar
+# Define new variable types with `TypeVar`
 MT=TypeVar("MatrixDataTypes",int,float,str) # For matrixes
 TS=TypeVar("TimeSeriesDataTypes") # For time-series
 MTS=TypeVar("MultiVariateTimeSeries") # For multivariate time-series

@@ -144,6 +144,15 @@ Include the following error message in your report:
 """
             )
     
+    #* ITERATION DUNDER METHODS
+    # Iterate
+    def __iter__(self):
+        yield from self._data
+    
+    # Belonging
+    def __contains__(self,item):
+        return item in self._data
+    
     #* COPYING DUNDER METHODS
     # Shallow copy
     @abstractmethod
