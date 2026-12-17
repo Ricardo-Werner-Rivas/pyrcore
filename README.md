@@ -1,12 +1,12 @@
 # `pyrcore`
-[Python]:https://img.shields.io/badge/python-3.15.2-&
+[Python]:https://img.shields.io/badge/python-3.15.3-&
 [Supported Python]:https://img.shields.io/badge/python->=3.10-&?label=CPython
 [TestPyPI Version]:https://img.shields.io/badge/dynamic/json?url=https://test.pypi.org/pypi/pyrcore/json&query=$.info.version&label=TestPyPI
 [License]:https://img.shields.io/github/license/Ricardo-Werner-Rivas/pyrcore
 
 |About|Information|
 |---|---|
-|Development Python version|[![Python]](https://www.python.org/downloads/release/python-3152/)|
+|Development Python version|[![Python]](https://www.python.org/downloads/release/python-3153/)|
 |Supported Python distributions|[![Supported Python]](https://www.python.org/downloads)|
 |Packaging|[![TestPyPI Version]](https://test.pypi.org/project/pyrcore/) [![License]](https://github.com/Ricardo-Werner-Rivas/pyrcore/blob/TestPyPI/LICENSE)|
 ## About the Project
