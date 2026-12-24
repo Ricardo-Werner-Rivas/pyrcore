@@ -14,12 +14,14 @@
 #* IMPORTS
 # Class Vector
 from .core import Vector
-# VT type variable
-from .core.vector import VT
 # NumPy
 import numpy as np
-# Iterable and TYPE_CHECKING
-from typing import Iterable,TYPE_CHECKING
+# TypeVar, Iterable and TYPE_CHECKING
+from typing import TypeVar,Iterable,TYPE_CHECKING
+
+#* TYPING
+# VT type variable
+VT=TypeVar("VectorDataTypes")
 
 # Annotations' classes imports
 if TYPE_CHECKING:
@@ -84,6 +86,24 @@ def c(*data:VT|list|tuple|np.ndarray,Rtype:type|str|None=None,**named_data:VT)->
                     attributes.setdefault(k,v)
                 if "names" not in attributes:
                     attributes["names"]=names
+        
+        #~ Revise this new code for C layer compatibility
+        vector_type=bool
+        for value in data:
+            if value is None:
+                continue
+            if isinstance(value,bool):
+                pass
+            elif isinstance(value,int) and vector_type==bool:
+                vector_type=int
+            elif isinstance(value,float) and vector_type in (bool,int):
+                vector_type=float
+            elif isinstance(value,str):
+                vector_type=str
+                break
+            else:
+                raise TypeError
+        data=tuple(vector_type(value) for value in data)
         return Vector(data,Rtype=Rtype,**attributes)
 
 #* AUTOCORRELATION FUNCTIONS
