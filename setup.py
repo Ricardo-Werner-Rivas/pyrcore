@@ -1,7 +1,7 @@
 #* IMPORTS
-# `Path`
+# `Path` (`pathlib`)
 from pathlib import Path
-# `setup`, `find_packages` and `Extension`
+# `setup`, `find_packages` and `Extension` (`setuptools`)
 from setuptools import setup,find_packages,Extension
 
 # Execute `setup` function

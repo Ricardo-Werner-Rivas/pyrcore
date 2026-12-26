@@ -33,6 +33,8 @@
 typedef struct {
     PyObject_HEAD
     void* data;
+    char* type;
+    Py_ssize_t len;
 } Vector;
 
 // Destructor
@@ -44,15 +46,16 @@ static void Vector_dealloc(Vector* self){
 // Constructor
 static int Vector_init(Vector* self,PyObject* args,PyObject* kwds){
     PyObject* data=NULL;
-    if (!PyArg_ParseTuple(args,"O",&data)){
-        return -1;
-    }
+    static char* kwlist[]={"data",NULL};
+    if (!PyArg_ParseTupleAndKeywords(args,kwds,"O",kwlist,&data)) return -1;
 
     PyObject* fast_data=PySequence_Fast(data,"A sequence was expected");
     if (!fast_data) return -1;
 
     Py_ssize_t len=PySequence_Fast_GET_SIZE(fast_data);
     PyObject** items=PySequence_Fast_ITEMS(fast_data);
+
+    self->len=len;
     
     PyObject* first;
     for (Py_ssize_t i=0;i<len;i++){
@@ -62,6 +65,7 @@ static int Vector_init(Vector* self,PyObject* args,PyObject* kwds){
         }
     }
     if (PyBool_Check(first)){
+        self->type="bool";
         int *arr=(int*)malloc(len*sizeof(int));
         if (!arr) return -1;
         self->data=arr;
@@ -70,6 +74,7 @@ static int Vector_init(Vector* self,PyObject* args,PyObject* kwds){
         }
     }
     else if (PyLong_Check(first)){
+        self->type="int";
         int *arr=(int*)malloc(len*sizeof(int));
         if (!arr) return -1;
         self->data=arr;
@@ -82,6 +87,7 @@ static int Vector_init(Vector* self,PyObject* args,PyObject* kwds){
         }
     }
     else if (PyFloat_Check(first)){
+        self->type="float";
         double *arr=(double*)malloc(len*sizeof(double));
         if (!arr) return -1;
         self->data=arr;
@@ -90,6 +96,7 @@ static int Vector_init(Vector* self,PyObject* args,PyObject* kwds){
         }
     }
     else if (PyUnicode_Check(first)){
+        self->type="str";
         char **arr=(char**)calloc(len,sizeof(char*));
         if (!arr) return -1;
         for (Py_ssize_t i=0;i<len;i++){
@@ -105,6 +112,40 @@ static int Vector_init(Vector* self,PyObject* args,PyObject* kwds){
     return 0;
 }
 
+// __str__
+static PyObject* Vector_str(Vector* self){
+    PyObject* string=PyUnicode_FromString("");
+    if (self->type=="bool"){
+        int* arr=(int*)self->data;
+        for (Py_ssize_t i=0;i<self->len;i++){
+            if (string!=PyUnicode_FromString("")) PyUnicode_Append(&string,PyUnicode_FromString("\t"));
+            PyUnicode_Append(&string,PyUnicode_FromString(arr[i]==INT_MIN?"NA":(arr[i]==1?"TRUE":"FALSE")));
+        }
+    } else if (self->type=="int"){
+        int* arr=(int*)self->data;
+        for (Py_ssize_t i=0;i<self->len;i++){
+            if (string!=PyUnicode_FromString("")) PyUnicode_Append(&string,PyUnicode_FromString("\t"));
+            PyUnicode_Append(&string,PyUnicode_FromFormat("%d",arr[i]));
+        }
+    } else if (self->type=="float"){
+        double* arr=(double*)self->data;
+        for (Py_ssize_t i=0;i<self->len;i++){
+            if (string!=PyUnicode_FromString("")) PyUnicode_Append(&string,PyUnicode_FromString("\t"));
+            PyUnicode_Append(&string,PyUnicode_FromFormat("%d",arr[i]));
+        }
+    } else if (self->type=="str"){
+        char** arr=(char**)self->data;
+        for (Py_ssize_t i=0;i<self->len;i++){
+            if (string!=PyUnicode_FromString("")) PyUnicode_Append(&string,PyUnicode_FromString("\t"));
+            PyUnicode_Append(&string,arr[i]);
+        }
+    } else {
+        return NULL;
+    }
+
+    return string;
+}
+
 // PyTypeObject
 static PyTypeObject VectorType={
     PyVarObject_HEAD_INIT(NULL,0)
@@ -114,18 +155,19 @@ static PyTypeObject VectorType={
     .tp_flags=Py_TPFLAGS_DEFAULT|Py_TPFLAGS_BASETYPE,
     .tp_new=PyType_GenericNew,
     .tp_init=(initproc)Vector_init,
-    .tp_dealloc=(destructor)Vector_dealloc
+    .tp_dealloc=(destructor)Vector_dealloc,
+    .tp_str=(reprfunc)Vector_str
 };
 
 //* MODULE
-// Module definition
+// Definition
 static PyModuleDef vectormodule={
     PyModuleDef_HEAD_INIT,
     .m_name="pyrcore.core.vector",
     .m_size=-1
 };
 
-// Create module
+// Creation
 PyMODINIT_FUNC PyInit_vector(void){
     PyObject *m=PyModule_Create(&vectormodule);
     if (!m) return NULL;

@@ -90,21 +90,28 @@ def c(*data:VT|list|tuple|np.ndarray,Rtype:type|str|None=None,**named_data:VT)->
         #~ Revise this new code for C layer compatibility
         vector_type=bool
         for value in data:
+            print(type(value))
             if value is None:
                 continue
             if isinstance(value,bool):
                 pass
-            elif isinstance(value,int) and vector_type==bool:
-                vector_type=int
-            elif isinstance(value,float) and vector_type in (bool,int):
-                vector_type=float
+            elif isinstance(value,int):
+                if vector_type==bool:
+                    vector_type=int
+                else:
+                    pass
+            elif isinstance(value,float):
+                if vector_type in (bool,int):
+                    vector_type=float
+                else:
+                    pass
             elif isinstance(value,str):
                 vector_type=str
                 break
             else:
                 raise TypeError
         data=tuple(vector_type(value) for value in data)
-        return Vector(data,Rtype=Rtype,**attributes)
+        return Vector(data)
 
 #* AUTOCORRELATION FUNCTIONS
 # Simple AutoCorrelation Function (ACF)
