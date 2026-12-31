@@ -1,9 +1,23 @@
+#*===============================================================================================================================
+#* LEGEND
+#*-------------------------------------------------------------------------------------------------------------------------------
+#! Missing
+#& Missing unimportant
+#~ Revision notes
+#? Questions
+#* Section
+#^ Important
+# Normal comment
+#// Deprecated code
+#*===============================================================================================================================
+
 #* IMPORTS
 # `Path` (`pathlib`)
 from pathlib import Path
 # `setup`, `find_packages` and `Extension` (`setuptools`)
 from setuptools import setup,find_packages,Extension
 
+#* SETUP
 # Execute `setup` function
 setup(
     name="pyrcore",
